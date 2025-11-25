@@ -1,0 +1,7 @@
+
+name: Deploy Superstore DLT Pipeline
+tasks:
+  - task_key: deploy_dlt_pipeline
+    pipeline_task:
+      pipeline_id: ${resources.pipelines.superstore_dlt_pipeline.id}
+    depends_on: []

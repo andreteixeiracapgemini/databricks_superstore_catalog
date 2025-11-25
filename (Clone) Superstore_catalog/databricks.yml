@@ -1,0 +1,38 @@
+bundle:
+  name: sales_pipeline_bundle
+
+include:
+  - "./resources/pipesales_job.yml"
+
+variables:
+  mylab_user_name:
+    description: Adds lab user name
+    default: ${workspace.current_user.short_name}
+
+  catalog_dev:
+    description: Dev catalog for the project
+    default: ${var.my_lab_user_name}_1_dev
+
+  catalog_prod:
+    description: Production catalog for the project
+    default: ${var.my_lab_user_name}_3_prod
+
+  # TARGET DEPLOYMENT ENVIROMENTS
+  targets:
+    dev:
+      mode: development
+      default : true
+      workspace:
+        rootpath: /Workspace/Users/${workspace.current_user.userName}/-bundle/${bundle.name}/${bundle.target}
+      variables:
+        target_catalog: ${var.catalog_dev}
+
+
+    prod:
+      mode: developement
+      default : true
+      workspace:
+        rootpath: /Workspace/Users/${workspace.current_user.userName}/-bundle/${bundle.name}/${bundle.target}
+
+      variables:
+        target_catalog: ${var.catalog_prod}
